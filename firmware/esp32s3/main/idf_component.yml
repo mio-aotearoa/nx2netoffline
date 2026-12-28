@@ -1,0 +1,5 @@
+## IDF Component Manager Manifest File
+dependencies:
+  idf: ">=5.3"
+  espp/switch_pro: "^1.6.1"
+  espp/usb_device: "^1.6.1"

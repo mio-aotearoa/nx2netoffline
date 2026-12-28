@@ -1,0 +1,20 @@
+# Target: ESP32-S3 (native USB-OTG for the HID device).
+CONFIG_IDF_TARGET="esp32s3"
+
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# Logs go to UART0. The native USB-OTG port is used by the HID device.
+# On the ESP32-S3, USB-Serial-JTAG and USB-OTG share the same PHY/port,
+# so the console must not run on USB-Serial-JTAG.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y
+
+# TinyUSB HID class (the emulated Switch Pro Controller).
+CONFIG_TINYUSB_HID_COUNT=1
+# Switch Pro reports are 64 bytes. The HID endpoint buffer must fit one.
+CONFIG_TINYUSB_HID_BUFSIZE=64
+
+# Not used by this PoC.
+CONFIG_TINYUSB_CDC_ENABLED=n
+CONFIG_TINYUSB_CDC_COUNT=0
+CONFIG_TINYUSB_VENDOR_COUNT=0
